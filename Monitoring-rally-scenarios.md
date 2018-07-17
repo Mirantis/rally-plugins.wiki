@@ -29,6 +29,8 @@ Check that you have these scenarios in rally plugin list by commands:
 
 `rally plugin show Grafana.push_metric_locally`
 
+***
+
 _Grafana.push_metric_from_instance_ arguments:
 
 * image: image for server with userdata script
@@ -44,6 +46,8 @@ _Grafana.push_metric_from_instance_ arguments:
 Use next command to run this task:
 
 `rally task start --task samples/scenarios/grafana/push-metric-from-instance.yaml`
+
+***
 
 _Grafana.push_metric_locally_ arguments:
 
@@ -65,6 +69,12 @@ Elasticsearch service has one scenario, which allows to verify logs pushed from 
 
 Let OpenStack platform already has logging agent (for example, Filebeat), which sends nova logs to Elasticsearch through data processing pipeline (e.g. Logstash). The test verifies Openstack nova logs stored in logging
 system. It creates nova instance with random name and after instance becomes available, checks it's name in Elasticsearch indices by querying.
+
+Check that you have this scenario in rally plugin list by command:
+
+`rally plugin show ElasticsearchLogging.log_instance`
+
+***
 
 _ElasticsearchLogging.log_instance_ arguments:
 
