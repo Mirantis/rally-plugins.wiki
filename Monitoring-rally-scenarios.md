@@ -1,4 +1,4 @@
-# Monitoring rally scenarios
+# Monitoring service rally scenarios plugins
 
 Monitoring scenarios consists of 3 scenarios: two for Grafana scenarios and one for Elasticsearch.
 
