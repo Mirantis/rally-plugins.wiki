@@ -94,110 +94,94 @@ There are next contexts for kubernetes tests:
 
 There are the following tasks:
 
-+----------------------------------------------------+-----------------------------------------------+
-| Task                                               | Description                                   |
-+====================================================+===============================================+
-| Kubernetes.create_and_delete_pod                   | Creates pod, wait until it won't be running,  |
-|                                                    | collect pod's phases info and delete the pod. |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_delete_replication_controller    | Creates rc with number of replicas, wait      |
-|                                                    | until it won't be running and delete it.      |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.scale_replication_controller            | Scale rc with number of replicas, wait        |
-|                                                    | until it won't be running and revert scale it.|
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_delete_namespace                 | Creates namespace with random name, wait      |
-|                                                    | until it won't be active and then delete it.  |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.list_namespaces                         | List cluster namespaces.                      |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_and_delete_emptydir_volume       | Create pod with emptyDir volume, wait until   |
-|                                                    | it won't be running and delete pod then.      |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_check_and_delete_emptydir_volume | Create pod with emptyDir volume, wait until   |
-|                                                    | it won't be running, exec pod with check_cmd  |
-|                                                    | and delete pod then.                          |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_and_delete_secret_volume         | Create pod with secret volume, wait until     |
-|                                                    | it won't be running and delete pod then.      |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_check_and_delete_secret_volume   | Create pod with secret volume, wait until     |
-|                                                    | it won't be running, exec pod with check_cmd  |
-|                                                    | and delete pod then.                          |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_and_delete_hostpath_volume       | Create pod with hostPath volume, wait until   |
-|                                                    | it won't be running and delete pod then.      |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_check_and_delete_hostpath_volume | Create pod with hostPath volume, wait until   |
-|                                                    | it won't be running, exec pod with check_cmd  |
-|                                                    | and delete pod then.                          |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_and_delete_local_pvc_volume      | Create pv, create pvc, create pod with pvc    |
-|                                                    | bound, wait until it won't be running and     |
-|                                                    | delete pod, pvc, pv then.                     |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_check_and_delete_local_pvc_volume| Create pv, create pvc, create pod with pvc    |
-|                                                    | bound, wait until it won't be running, exec   |
-|                                                    | pod with check_cmd; delete pod, pvc, pv then. |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_and_delete_configmap_volume      | Create configMap, create pod with configMap   |
-|                                                    | volume, wait until it won't be running and    |
-|                                                    | and delete pod then.                          |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_check_and_delete_configmap_volume| Create configMap, create pod with configMap   |
-|                                                    | volume, wait until it won't be running, exec  |
-|                                                    | pod with check_cmd and delete pod then.       |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_and_delete_replicaset            | Create replicaset with number of replicas,    |
-|                                                    | wait for all replicas are ready and delete    |
-|                                                    | replicaset then.                              |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_scale_and_delete_replicaset      | Create replicaset with number of replicas,    |
-|                                                    | wait for all replicas are ready, scale with   |
-|                                                    | scale_replicas, scale revert and delete       |
-|                                                    | replicaset then.                              |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_and_delete_deployment            | Create deployment with number of replicas,    |
-|                                                    | wait for all replicas are ready and delete    |
-|                                                    | deployment then.                              |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_rollout_and_delete_deployment    | Create deployment with number of replicas,    |
-|                                                    | wait for all replicas are ready, rollout with |
-|                                                    | some changes and delete deployment then.      |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_and_delete_statefulset           | Create statefulset with number of replicas,   |
-|                                                    | wait for all replicas are ready and delete    |
-|                                                    | statefulset then.                             |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_scale_and_delete_statefulset     | Create statefulset with number of replicas,   |
-|                                                    | wait for all replicas are ready, scale with   |
-|                                                    | scale_replicas, scale revert and delete       |
-|                                                    | statefulset then.                             |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_and_delete_job                   | Create job with "Never" restart policy,       |
-|                                                    | wait for successful status and delete it then.|
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_check_and_delete_daemonset       | Create daemonset, check each node contains the|
-|                                                    | daemonset pods and delete daemonset then.     |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_check_and_delete_pod             | Create pod and clusterIP service with selector|
-| _with_cluster_ip_service                           | on the pod, run job with `appropriate/curl`   |
-|                                                    | image and curl command for pod endpoints, wait|
-|                                                    | until job won't successfully finished and     |
-|                                                    | delete all resources then.                    |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_check_and_delete_pod             | Create pod and clusterIP service w/o selector |
-| _with_cluster_ip_service_custom_endpoints          | but with custom endpoints, run job with       |
-|                                                    | `appropriate/curl` image and curl command for |
-|                                                    | pod endpoints, wait until job won't           |
-|                                                    | successfully finished and delete all resources|
-|                                                    | then. This scenario tests not only service,   |
-|                                                    | Endpoints resource too.                       |
-+----------------------------------------------------+-----------------------------------------------+
-| Kubernetes.create_check_and_delete_pod             | Create pod and nodePort service with selector |
-| _with_node_port_service                            | on the pod, request server ip with created    |
-|                                                    | node port and delete all resources then.      |
-+----------------------------------------------------+-----------------------------------------------+
++---------------------------------------------------------------+-----------------------------------------------+
+| Task                                                          | Description                                   |
++===============================================================+===============================================+
+| Kubernetes.create_and_delete_pod                              | Creates pod, wait until it won't be running,  |
+|                                                               | collect pod's phases info and delete the pod. |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_and_delete_replication_controller           | Creates rc with number of replicas, wait      |
+|                                                               | until it won't be running and delete it.      |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_scale_and_delete_replication_controller     | Scale rc with number of replicas, wait        |
+|                                                               | until it won't be running and revert scale it.|
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_delete_namespace                            | Creates namespace with random name, wait      |
+|                                                               | until it won't be active and then delete it.  |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.list_namespaces                                    | List cluster namespaces.                      |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_and_delete_pod_with_emptydir_volume         | Create pod with emptyDir volume, wait until   |
+|                                                               | it won't be running, optionally exec pod with |
+|                                                               | check_cmd and delete pod then.                |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_and_delete_pod_with_secret_volume           | Create pod with secret volume, wait until     |
+|                                                               | it won't be running, optionally exec pod with |
+|                                                               | check_cmd and delete pod then.                |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_and_delete_pod_with_hostpath_volume         | Create pod with hostPath volume, wait until   |
+|                                                               | it won't be running, optionally exec pod with |
+|                                                               | check_cmd and delete pod then.                |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_and_delete_pod_with_local_persistent_volume | Create pv, create pvc, create pod with pvc    |
+|                                                               | bound, wait until it won't be running,        |
+|                                                               | optionally exec pod with check_cmd and delete |
+|                                                               | pod, pvc and pv then.                         |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_and_delete_pod_with_hostpath_volume         | Create pod with configMap volume, wait until  |
+|                                                               | it won't be running, optionally exec pod with |
+|                                                               | check_cmd and delete pod then.                |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_and_delete_replicaset                       | Create replicaset with number of replicas,    |
+|                                                               | wait for all replicas are ready and delete    |
+|                                                               | replicaset then.                              |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_scale_and_delete_replicaset                 | Create replicaset with number of replicas,    |
+|                                                               | wait for all replicas are ready, scale with   |
+|                                                               | scale_replicas, scale revert and delete       |
+|                                                               | replicaset then.                              |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_and_delete_deployment                       | Create deployment with number of replicas,    |
+|                                                               | wait for all replicas are ready and delete    |
+|                                                               | deployment then.                              |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_rollout_and_delete_deployment               | Create deployment with number of replicas,    |
+|                                                               | wait for all replicas are ready, rollout with |
+|                                                               | some changes and delete deployment then.      |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_and_delete_statefulset                      | Create statefulset with number of replicas,   |
+|                                                               | wait for all replicas are ready and delete    |
+|                                                               | statefulset then.                             |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_scale_and_delete_statefulset                | Create statefulset with number of replicas,   |
+|                                                               | wait for all replicas are ready, scale with   |
+|                                                               | scale_replicas, scale revert and delete       |
+|                                                               | statefulset then.                             |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_and_delete_job                              | Create job with "Never" restart policy,       |
+|                                                               | wait for successful status and delete it then.|
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_check_and_delete_daemonset                  | Create daemonset, check each node contains the|
+|                                                               | daemonset pods and delete daemonset then.     |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_check_and_delete_pod                        | Create pod and clusterIP service with selector|
+| _with_cluster_ip_service                                      | on the pod, run job with `appropriate/curl`   |
+|                                                               | image and curl command for pod endpoints, wait|
+|                                                               | until job won't successfully finished and     |
+|                                                               | delete all resources then.                    |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_check_and_delete_pod                        | Create pod and clusterIP service w/o selector |
+| _with_cluster_ip_service_custom_endpoints                     | but with custom endpoints, run job with       |
+|                                                               | `appropriate/curl` image and curl command for |
+|                                                               | pod endpoints, wait until job won't           |
+|                                                               | successfully finished and delete all resources|
+|                                                               | then. This scenario tests not only service,   |
+|                                                               | Endpoints resource too.                       |
++---------------------------------------------------------------+-----------------------------------------------+
+| Kubernetes.create_check_and_delete_pod                        | Create pod and nodePort service with selector |
+| _with_node_port_service                                       | on the pod, request server ip with created    |
+|                                                               | node port and delete all resources then.      |
++---------------------------------------------------------------+-----------------------------------------------+
 
 Consider each task separately.
 
@@ -225,8 +209,8 @@ To run the test, run next command:
   rally task start samples/scenarios/kubernetes/create-and-delete-pod.yaml
 
 
-Kubernetes.create_delete_replication_controller
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Kubernetes.create_and_delete_replication_controller
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The task contains next args:
 
@@ -237,9 +221,7 @@ The task contains next args:
 +---------------+--------+-------------------------------------+
 | image         | string | image used in replica's manifests   |
 +---------------+--------+-------------------------------------+
-| sleep_time    | number | sleep time between each two retries |
-+---------------+--------+-------------------------------------+
-| retries_total | number | total number of retries             |
+| status_wait   | bool   | wait for resource status or not     |
 +---------------+--------+-------------------------------------+
 | command       | array  | array of strings representing       |
 |               |        | container command, default is None  |
@@ -251,10 +233,10 @@ To run the test, run next command:
 
 ..
 
-  rally task start samples/scenarios/kubernetes/create-delete-replication-controller.yaml
+  rally task start samples/scenarios/kubernetes/create-and-delete-replication-controller.yaml
 
-Kubernetes.scale_replication_controller
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Kubernetes.create_scale_and_delete_replication_controller
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The task contains next args:
 
@@ -267,13 +249,11 @@ The task contains next args:
 +----------------+--------+-------------------------------------+
 | image          | number | replication controller image        |
 +----------------+--------+-------------------------------------+
-| sleep_time     | number | sleep time between each two retries |
+| status_wait    | bool   | wait for resource status or not     |
 +----------------+--------+-------------------------------------+
-| retries_total  | number | total number of retries             |
+| command        | array  | array of strings representing       |
+|                |        | container command, default is None  |
 +----------------+--------+-------------------------------------+
-| command       | array  | array of strings representing       |
-|               |        | container command, default is None  |
-+---------------+--------+-------------------------------------+
 
 The task supports *constant* and *rps* types of scenario runner.
 
@@ -281,7 +261,7 @@ To run the test, run next command:
 
 ..
 
-  rally task start samples/scenarios/kubernetes/scale-replication-controller.yaml
+  rally task start samples/scenarios/kubernetes/create-scale-and-delete-replication-controller.yaml
 
 Kubernetes.create_and_delete_namespace
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -307,36 +287,8 @@ To run the test, run next command:
 
   rally task start samples/scenarios/kubernetes/list-namespaces.yaml
 
-Kubernetes.create_and_delete_emptydir_volume
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The task contains next args:
-
-+---------------+--------+-------------------------------------+
-| Argument      | Type   | Description                         |
-+===============+========+=====================================+
-| image         | string | image used in pod's manifest        |
-+---------------+--------+-------------------------------------+
-| mount_path    | string | path to mount volume in pod         |
-+---------------+--------+-------------------------------------+
-| sleep_time    | number | sleep time between each two retries |
-+---------------+--------+-------------------------------------+
-| retries_total | number | total number of retries             |
-+---------------+--------+-------------------------------------+
-| command       | array  | array of strings representing       |
-|               |        | container command, default is None  |
-+---------------+--------+-------------------------------------+
-
-The task supports *rps* and *constant* types of scenario runner.
-
-To run the test, run next command:
-
-..
-
-  rally task start samples/scenarios/kubernetes/create-and-delete-emptydir-volume.yaml
-
-Kubernetes.create_check_and_delete_emptydir_volume
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Kubernetes.create_and_delete_pod_with_emptydir_volume
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The task contains next args:
 
@@ -350,13 +302,16 @@ The task contains next args:
 | check_cmd     | array  | array of strings, which represents  |
 |               |        | check command to exec in pod        |
 +---------------+--------+-------------------------------------+
-| sleep_time    | number | sleep time between each two retries |
+| error_regexp  | string | Raise error if check_cmd response   |
+|               |        | matches this arg regexp             |
 +---------------+--------+-------------------------------------+
-| retries_total | number | total number of retries             |
+| status_wait   | bool   | wait for resource status or not     |
 +---------------+--------+-------------------------------------+
 | command       | array  | array of strings representing       |
 |               |        | container command, default is None  |
 +---------------+--------+-------------------------------------+
+
+If `check_cmd` is specified in task config, `check_volume_pod` action will be called.
 
 The task supports *rps* and *constant* types of scenario runner.
 
@@ -366,36 +321,8 @@ To run the test, run next command:
 
   rally task start samples/scenarios/kubernetes/create-check-and-delete-emptydir-volume.yaml
 
-Kubernetes.create_and_delete_secret_volume
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The task contains next args:
-
-+---------------+--------+-------------------------------------+
-| Argument      | Type   | Description                         |
-+===============+========+=====================================+
-| image         | string | image used in pod's manifest        |
-+---------------+--------+-------------------------------------+
-| mount_path    | string | path to mount volume in pod         |
-+---------------+--------+-------------------------------------+
-| sleep_time    | number | sleep time between each two retries |
-+---------------+--------+-------------------------------------+
-| retries_total | number | total number of retries             |
-+---------------+--------+-------------------------------------+
-| command       | array  | array of strings representing       |
-|               |        | container command, default is None  |
-+---------------+--------+-------------------------------------+
-
-The task supports *rps* and *constant* types of scenario runner.
-
-To run the test, run next command:
-
-..
-
-  rally task start samples/scenarios/kubernetes/create-and-delete-secret-volume.yaml
-
-Kubernetes.create_check_and_delete_secret_volume
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Kubernetes.create_and_delete_pod_with_secret_volume
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The task contains next args:
 
@@ -409,13 +336,16 @@ The task contains next args:
 | check_cmd     | array  | array of strings, which represents  |
 |               |        | check command to exec in pod        |
 +---------------+--------+-------------------------------------+
-| sleep_time    | number | sleep time between each two retries |
+| error_regexp  | string | Raise error if check_cmd response   |
+|               |        | matches this arg regexp             |
 +---------------+--------+-------------------------------------+
-| retries_total | number | total number of retries             |
+| status_wait   | bool   | wait for resource status or not     |
 +---------------+--------+-------------------------------------+
 | command       | array  | array of strings representing       |
 |               |        | container command, default is None  |
 +---------------+--------+-------------------------------------+
+
+If `check_cmd` is specified in task config, `check_volume_pod` action will be called.
 
 The task supports *rps* and *constant* types of scenario runner.
 
@@ -425,40 +355,8 @@ To run the test, run next command:
 
   rally task start samples/scenarios/kubernetes/create-check-and-delete-secret-volume.yaml
 
-Kubernetes.create_and_delete_hostpath_volume
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The task contains next args:
-
-+---------------+--------+----------------------------------------+
-| Argument      | Type   | Description                            |
-+===============+========+========================================+
-| image         | string | image used in pod's manifest           |
-+---------------+--------+----------------------------------------+
-| mount_path    | string | path to mount volume in pod            |
-+---------------+--------+----------------------------------------+
-| volume_type   | string | hostPath type according kubernetes api |
-+---------------+--------+----------------------------------------+
-| volume_path   | string | hostPath path to mount from host       |
-+---------------+--------+----------------------------------------+
-| sleep_time    | number | sleep time between each two retries    |
-+---------------+--------+----------------------------------------+
-| retries_total | number | total number of retries                |
-+---------------+--------+----------------------------------------+
-| command       | array  | array of strings representing          |
-|               |        | container command, default is None     |
-+---------------+--------+----------------------------------------+
-
-The task supports *rps* and *constant* types of scenario runner.
-
-To run the test, run next command:
-
-..
-
-  rally task start samples/scenarios/kubernetes/create-and-delete-hostpath-volume.yaml
-
-Kubernetes.create_check_and_delete_hostpath_volume
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Kubernetes.create_and_delete_pod_with_hostpath_volume
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The task contains next args:
 
@@ -476,13 +374,16 @@ The task contains next args:
 | check_cmd     | array  | array of strings, which represents     |
 |               |        | check command to exec in pod           |
 +---------------+--------+----------------------------------------+
-| sleep_time    | number | sleep time between each two retries    |
+| error_regexp  | string | Raise error if check_cmd response      |
+|               |        | matches this arg regexp                |
 +---------------+--------+----------------------------------------+
-| retries_total | number | total number of retries                |
+| status_wait   | bool   | wait for resource status or not        |
 +---------------+--------+----------------------------------------+
 | command       | array  | array of strings representing          |
 |               |        | container command, default is None     |
 +---------------+--------+----------------------------------------+
+
+If `check_cmd` is specified in task config, `check_volume_pod` action will be called.
 
 The task supports *rps* and *constant* types of scenario runner.
 
@@ -492,8 +393,8 @@ To run the test, run next command:
 
   rally task start samples/scenarios/kubernetes/create-check-and-delete-hostpath-volume.yaml
 
-Kubernetes.create_and_delete_local_pvc_volume
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Kubernetes.create_and_delete_pod_with_local_persistent_volume
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The task contains next args:
 
@@ -521,57 +422,20 @@ The task contains next args:
 | image                   | string | image used in pod's manifest        |
 +-------------------------+--------+-------------------------------------+
 | mount_path              | string | path to mount volume in pod         |
-+-------------------------+--------+-------------------------------------+
-| sleep_time              | number | sleep time between each two retries |
-+-------------------------+--------+-------------------------------------+
-| retries_total           | number | total number of retries             |
-+-------------------------+--------+-------------------------------------+
-
-The task supports *rps* and *constant* types of scenario runner.
-
-To run the test, run next command:
-
-..
-
-  rally task start samples/scenarios/kubernetes/create-and-delete-local-pvc-volume.yaml
-
-Kubernetes.create_check_and_delete_local_pvc_volume
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The task contains next args:
-
-+-------------------------+--------+-------------------------------------+
-| Argument                | Type   | Description                         |
-+=========================+========+=====================================+
-| persistent_volume       | map    | persistent volume valuable params   |
-+-------------------------+--------+-------------------------------------+
-| -> size                 | string | PV size in kubernetes size format   |
-+-------------------------+--------+-------------------------------------+
-| -> volume_mode          | string | Filesystem or Block                 |
-+-------------------------+--------+-------------------------------------+
-| -> local_path           | string | PV local path to volume on host     |
-+-------------------------+--------+-------------------------------------+
-| -> access_modes         | list   | PV access modes list of strings     |
-+-------------------------+--------+-------------------------------------+
-| -> node_affinity        | map    | PV nodeAffinity rule                |
-+-------------------------+--------+-------------------------------------+
-| persistent_volume_claim | map    | PVC valuable params                 |
-+-------------------------+--------+-------------------------------------+
-| -> size                 | string | PVC size in kubernetes size format  |
-+-------------------------+--------+-------------------------------------+
-| -> access_modes         | list   | PVC access modes list of strings    |
 +-------------------------+--------+-------------------------------------+
 | check_cmd               | array  | array of strings, which represents  |
 |                         |        | check command to exec in pod        |
 +-------------------------+--------+-------------------------------------+
-| image                   | string | image used in pod's manifest        |
+| error_regexp            | string | Raise error if check_cmd response   |
+|                         |        | matches this arg regexp             |
 +-------------------------+--------+-------------------------------------+
-| mount_path              | string | path to mount volume in pod         |
+| status_wait             | bool   | wait for resource status or not     |
 +-------------------------+--------+-------------------------------------+
-| sleep_time              | number | sleep time between each two retries |
+| command                 | array  | array of strings representing       |
+|                         |        | container command, default is None  |
 +-------------------------+--------+-------------------------------------+
-| retries_total           | number | total number of retries             |
-+-------------------------+--------+-------------------------------------+
+
+If `check_cmd` is specified in task config, `check_volume_pod` action will be called.
 
 The task supports *rps* and *constant* types of scenario runner.
 
@@ -579,10 +443,10 @@ To run the test, run next command:
 
 ..
 
-  rally task start samples/scenarios/kubernetes/create-check-and-delete-local_pvc-volume.yaml
+  rally task start samples/scenarios/kubernetes/create-and-delete-pod-with-local-persistent-volume.yaml
 
-Kubernetes.create_and_delete_configmap_volume
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Kubernetes.create_and_delete_pod_with_configmap_volume
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The task contains next args:
 
@@ -598,47 +462,20 @@ The task contains next args:
 | subpath        | string | subPath cm data to mount in pod        |
 +----------------+--------+----------------------------------------+
 | sleep_time     | number | sleep time between each two retries    |
-+----------------+--------+----------------------------------------+
-| retries_total  | number | total number of retries                |
-+----------------+--------+----------------------------------------+
-| command        | array  | array of strings representing          |
-|                |        | container command, default is None     |
-+----------------+--------+----------------------------------------+
-
-The task supports *rps* and *constant* types of scenario runner.
-
-To run the test, run next command:
-
-..
-
-  rally task start samples/scenarios/kubernetes/create-and-delete-configmap-volume.yaml
-
-Kubernetes.create_check_and_delete_configmap_volume
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The task contains next args:
-
-+----------------+--------+----------------------------------------+
-| Argument       | Type   | Description                            |
-+================+========+========================================+
-| image          | string | image used in pod's manifest           |
-+----------------+--------+----------------------------------------+
-| mount_path     | string | path to mount volume in pod            |
-+----------------+--------+----------------------------------------+
-| configmap_data | map    | configMap resource data                |
-+----------------+--------+----------------------------------------+
-| subpath        | string | subPath cm data to mount in pod        |
-+----------------+--------+----------------------------------------+
-| sleep_time     | number | sleep time between each two retries    |
-+----------------+--------+----------------------------------------+
-| retries_total  | number | total number of retries                |
 +----------------+--------+----------------------------------------+
 | check_cmd      | array  | array of strings, which represents     |
 |                |        | check command to exec in pod           |
 +----------------+--------+----------------------------------------+
+| error_regexp   | string | Raise error if check_cmd response      |
+|                |        | matches this arg regexp                |
++----------------+--------+----------------------------------------+
+| status_wait    | bool   | wait for resource status or not        |
++----------------+--------+----------------------------------------+
 | command        | array  | array of strings representing          |
 |                |        | container command, default is None     |
 +----------------+--------+----------------------------------------+
+
+If `check_cmd` is specified in task config, `check_volume_pod` action will be called.
 
 The task supports *rps* and *constant* types of scenario runner.
 
@@ -646,7 +483,7 @@ To run the test, run next command:
 
 ..
 
-  rally task start samples/scenarios/kubernetes/create-check-and-delete-configmap-volume.yaml
+  rally task start samples/scenarios/kubernetes/create-and-delete-pod-with-configmap-volume.yaml
 
 Kubernetes.create_and_delete_replicaset
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
