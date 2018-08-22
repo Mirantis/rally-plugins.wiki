@@ -874,6 +874,11 @@ The task contains next args:
 | name          | string | daemonset custom name, default is   |
 |               |        | random                              |
 +---------------+--------+-------------------------------------+
+| node_labels   | map    | labels keypairs, with which node    |
+|               |        | list will be filtered, i.e. on which|
+|               |        | nodes daemonset pods have been      |
+|               |        | created.                            |
++---------------+--------+-------------------------------------+
 | command       | array  | array of strings representing       |
 |               |        | container command                   |
 +---------------+--------+-------------------------------------+
