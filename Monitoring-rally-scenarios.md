@@ -1,3 +1,7 @@
+**NOTE** that this documentation made for rally-openstack version < 1.0. Rally OpenStack repo 1.0 contains upstream scenarios for Elasticsearch and Grafana.
+***
+
+
 Monitoring scenarios consists of 3 scenarios: two for Grafana scenarios and one for Elasticsearch.
 
 You need to create openstack deployment to use it. [Official rally-openstack documentation](https://github.com/openstack/rally-openstack/blob/master/doc/source/quick_start/tutorial/step_1_setting_up_env_and_running_benchmark_from_samples.rst#registering-an-openstack-deployment-in-rally) contains detailed guide how to create this deployment.
