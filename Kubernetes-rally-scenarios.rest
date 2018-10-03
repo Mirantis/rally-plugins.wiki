@@ -824,11 +824,11 @@ The task contains next args:
 | name            | string | daemonset custom name, default is   |
 |                 |        | random                              |
 +-----------------+--------+-------------------------------------+
-| command       | array  | array of strings representing       |
-|               |        | container command                   |
-+---------------+--------+-------------------------------------+
-| status_wait   | bool   | wait for all pods will be ready     |
-+---------------+--------+-------------------------------------+
+| command         | array  | array of strings representing       |
+|                 |        | container command                   |
++-----------------+--------+-------------------------------------+
+| status_wait     | bool   | wait for all pods will be ready     |
++-----------------+--------+-------------------------------------+
 
 The task supports *constant* and *rps* types of scenario runner.
 
